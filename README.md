@@ -1,9 +1,16 @@
 # EPGWeb для Android
 
 Нативное Android-приложение (Java, без внешних зависимостей, minSdk 26 / Android 8.0+)
-для сервиса epg-web. Те же возможности, что и в веб-интерфейсе: поиск каналов,
-категории, избранное, программа дня. Иконка и заголовок повторяют логотип
-веб-интерфейса («EPG» — белый, «Web» — синий, тёмный фон).
+для сервиса [epg-web](https://github.com/v-bulynkin/epg-web). Те же возможности, что и в веб-интерфейсе: поиск каналов,
+категории, избранное, программа дня.
+
+<img width=250px style="float: left;" src="pics/icon.png" alt="Иконка приложения в Android">
+<img width=250px style="float: center;" src="pics/search.png" alt="Поиск">
+<img width=250px style="float: right;" src="pics/favorites.png" alt="Избранное">
+
+<img width=250px style="float: left;" src="pics/program.png" alt="Выбранная программа">
+<img width=250px style="float: center;" src="pics/description.png" alt="Описание передачи">
+<img width=250px style="float: right;" src="pics/settings.png" alt="Настройки адреса сервера и учётной записи">
 
 ## Возможности
 
@@ -24,10 +31,10 @@
 
 ## Установка
 
-1. Скопируйте `epg-android-v1.4.apk` на телефон.
+1. Скопируйте [файл .apk](https://github.com/v-bulynkin/epg-client-android/releases/latest) на телефон.
 2. Откройте файл и разрешите установку из этого источника, если система спросит.
 3. При первом запуске — диалог «Настройки сервера»: укажите URL сервиса.
-   Логин/пароль можно оставить пустыми — вход понадобится только для избранного.
+   Логин/пароль можно оставить пустыми — вход понадобится только для избранного или если сервер приватный.
 
 ## Сборка из исходников
 
@@ -39,12 +46,6 @@ gradle -p epg-android assembleDebug assembleRelease
 - Debug APK: `app/build/outputs/apk/debug/app-debug.apk`
 - Release APK (подписан): `app/build/outputs/apk/release/app-release.apk`
 
-### Ключ подписи
-
-Релизные сборки подписаны ключом `keystore/release.keystore`
-(alias `epg`, storepass/keypass: `epgweb`). Храните его в надёжном месте —
-при смене ключа приложение придётся переустанавливать.
-
 ### Зависимости
 
 Никаких — только Android SDK (framework API) и AGP. Никаких AndroidX,
@@ -53,7 +54,7 @@ Kotlin и сторонних библиотек намеренно нет.
 ## Структура
 
 ```
-epg-android/
+epg-client-android/
 ├── app/src/main/java/bva/epg/
 │   ├── Store.java            # SharedPreferences: сервер, логин, пароль, сессия
 │   ├── Api.java              # HTTP-клиент (HttpURLConnection), разбор cookie
