@@ -4,13 +4,16 @@
 для сервиса [epg-web](https://github.com/v-bulynkin/epg-web). Те же возможности, что и в веб-интерфейсе: поиск каналов,
 категории, избранное, программа дня.
 
-<img width=250px style="float: left;" src="pics/icon.png" alt="Иконка приложения в Android">
-<img width=250px style="float: center;" src="pics/search.png" alt="Поиск">
-<img width=250px style="float: right;" src="pics/favorites.png" alt="Избранное">
-
-<img width=250px style="float: left;" src="pics/program.png" alt="Выбранная программа">
-<img width=250px style="float: center;" src="pics/description.png" alt="Описание передачи">
-<img width=250px style="float: right;" src="pics/settings.png" alt="Настройки адреса сервера и учётной записи">
+<p float="left">
+<img width=250px src="pics/icon.png" alt="Иконка приложения в Android">
+<img width=250px src="pics/search.png" alt="Поиск">
+<img width=250px src="pics/favorites.png" alt="Избранное">
+</p>
+<p float="left">
+<img width=250px src="pics/program.png" alt="Выбранная программа">
+<img width=250px src="pics/description.png" alt="Описание передачи">
+<img width=250px src="pics/settings.png" alt="Настройки адреса сервера и учётной записи">
+</p>
 
 ## Возможности
 
