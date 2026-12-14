@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'bva.epg'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "bva.epg"
+        minSdk 26
+        targetSdk 34
+        versionCode 8
+        versionName "1.4"
+    }
+
+    signingConfigs {
+        // Keystore лежит в keystore/release.keystore, пароли — в README проекта.
+        // Для личной раздачи APK этого достаточно; при смене ключа потребуется
+        // переустановка приложения на устройствах.
+        release {
+            storeFile file("../keystore/release.keystore")
+            storePassword "epgweb"
+            keyAlias "epg"
+            keyPassword "epgweb"
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
