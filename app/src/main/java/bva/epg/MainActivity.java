@@ -21,6 +21,7 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -526,6 +527,15 @@ public class MainActivity extends Activity {
             final JSONObject ch = items.get(position);
             TextView name = row.findViewById(R.id.name);
             TextView star = row.findViewById(R.id.star);
+            ImageView logo = row.findViewById(R.id.logo);
+            String icon = ch.optString("icon", "");
+            if (icon.startsWith("http")) {
+                Logos.load(logo, api, icon);
+            } else {
+                logo.setTag(null);
+                logo.setImageDrawable(null);
+                logo.setVisibility(View.GONE);
+            }
             name.setText(ch.optString("name"));
             boolean fav = ch.optBoolean("fav", false);
             star.setText(fav ? "★" : "☆");

@@ -128,6 +128,32 @@ final class Api {
     }
 
     /**
+     * GET и возвращает тело ответа как байты (для логотипов каналов).
+     * Отправляет cookie сессии — при AUTH_REQUIRED=1 эндпоинт api/logo
+     * тоже закрыт авторизацией. При ошибке возвращает null.
+     */
+    byte[] fetchBytes(String path, Map<String, String> params) {
+        try {
+            HttpURLConnection con = open("GET", url(path, params), null);
+            try {
+                int code = con.getResponseCode();
+                if (code < 200 || code >= 300) return null;
+                try (InputStream in = con.getInputStream()) {
+                    ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                    byte[] chunk = new byte[8192];
+                    int n;
+                    while ((n = in.read(chunk)) > 0) buf.write(chunk, 0, n);
+                    return buf.toByteArray();
+                }
+            } finally {
+                con.disconnect();
+            }
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    /**
      * Запрос без проверки кода: возвращаетResp при любом HTTP-статусе.
      * Сетевые ошибки обёрнуты в ApiException с кодом 0.
      */
