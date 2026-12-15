@@ -466,33 +466,12 @@ public class MainActivity extends Activity {
         int id = item.getItemId();
         if (id == R.id.menu_settings) {
             showSettingsDialog(false);
-        } else if (id == R.id.menu_refresh) {
-            refreshEpg();
         } else if (id == R.id.menu_logout) {
             logout();
         } else {
             return super.onOptionsItemSelected(item);
         }
         return true;
-    }
-
-    private void refreshEpg() {
-        if (store.server().isEmpty()) { showSettingsDialog(true); return; }
-        setStatus("Запрашиваю обновление…", false);
-        bg.execute(() -> {
-            try {
-                JSONObject r = new JSONObject(api.call("POST", "api/refresh", null, null));
-                String message = r.optString("message", "обновление запущено");
-                main.post(() -> {
-                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-                    setStatus("Обновление запущено", false);
-                });
-            } catch (Api.ApiException e) {
-                main.post(() -> setStatus(e.getMessage(), true));
-            } catch (Exception e) {
-                main.post(() -> setStatus("Некорректный ответ сервера", true));
-            }
-        });
     }
 
     private void logout() {
