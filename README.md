@@ -5,14 +5,14 @@
 категории, избранное, программа дня.
 
 <p float="left">
-<img width=250px src="pics/icon.png" alt="Иконка приложения в Android">
-<img width=250px src="pics/search.png" alt="Поиск">
-<img width=250px src="pics/favorites.png" alt="Избранное">
+<img src="pics/epg-android-01.png" alt="Иконка приложения в Android">
+<img src="pics/epg-android-02.png" alt="Поиск">
+<img src="pics/epg-android-03.png" alt="Избранное">
 </p>
 <p float="left">
-<img width=250px src="pics/program.png" alt="Выбранная программа">
-<img width=250px src="pics/description.png" alt="Описание передачи">
-<img width=250px src="pics/settings.png" alt="Настройки адреса сервера и учётной записи">
+<img src="pics/epg-android-04.png" alt="Выбранная программа">
+<img src="pics/epg-android-05.png" alt="Описание передачи">
+<img src="pics/epg-android-06.png" alt="Настройки адреса сервера и учётной записи">
 </p>
 
 ## Возможности
