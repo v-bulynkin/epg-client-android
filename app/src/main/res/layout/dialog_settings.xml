@@ -22,7 +22,6 @@
             android:id="@+id/scheme"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:minWidth="100dp"
             android:popupBackground="@color/panel2" />
 
         <EditText

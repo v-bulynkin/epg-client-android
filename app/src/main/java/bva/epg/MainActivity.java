@@ -421,7 +421,7 @@ public class MainActivity extends Activity {
         schemeSpin.setAdapter(new ArrayAdapter<>(this, R.layout.row_scheme,
                 new String[]{"http://", "https://"}));
         schemeSpin.setSelection(store.server().startsWith("https://") ? 1 : 0);
-        urlEdit.setText(store.server());
+        urlEdit.setText(store.server().replaceFirst("(?i)^https?://", ""));
         loginEdit.setText(store.login());
         passEdit.setText(store.password());
         AlertDialog dialog = new AlertDialog.Builder(this)
