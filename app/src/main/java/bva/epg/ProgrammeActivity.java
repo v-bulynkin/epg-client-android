@@ -22,7 +22,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -43,8 +42,6 @@ import java.util.concurrent.Executors;
  * дата в ленте чипов помечена зелёной точкой.
  */
 public class ProgrammeActivity extends Activity {
-
-    private static final int MAX_DATES = 31;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService bg = Executors.newSingleThreadExecutor();
@@ -131,7 +128,9 @@ public class ProgrammeActivity extends Activity {
                     main.post(() -> setStatus("Источник: " + (err.isEmpty() ? "ошибка" : err), true));
                     return;
                 }
-                buildDates(st);
+                Map<String, String> params = new LinkedHashMap<>();
+                params.put("tz", String.valueOf(tzMinutes()));
+                buildDates(api.call("GET", "api/dates", params, null));
                 main.post(this::renderDateChips);
                 loadProgrammes();
             } catch (Api.ApiException e) {
@@ -142,27 +141,19 @@ public class ProgrammeActivity extends Activity {
         });
     }
 
-    /** Диапазон дат из min_start/max_stop; фолбэк — сегодня ±неделя. */
-    private void buildDates(JSONObject st) {
+    /** Список дат приходит с сервера (GET /api/dates?tz=...): сервер знает
+     *  настройки окна (-EPG_PAST_DAYS/+EPG_FUTURE_DAYS) и реальные границы
+     *  данных в базе, поэтому приложение не дублирует эту логику и просто
+     *  отображает готовый список ISO-дат. */
+    private void buildDates(String body) throws Exception {
         dates.clear();
+        JSONArray arr = new JSONObject(body).optJSONArray("dates");
+        if (arr != null) {
+            for (int i = 0; i < arr.length(); i++) {
+                dates.add(LocalDate.parse(arr.getString(i)));
+            }
+        }
         LocalDate today = LocalDate.now();
-        LocalDate from = today.minusDays(1);
-        LocalDate to = today.plusDays(13);
-        long minStart = st.optLong("min_start", 0);
-        long maxStop = st.optLong("max_stop", 0);
-        if (minStart > 0) {
-            LocalDate f = Instant.ofEpochSecond(minStart).atZone(ZoneId.systemDefault()).toLocalDate();
-            if (f.isBefore(from)) from = f;
-        }
-        if (maxStop > 0) {
-            LocalDate t = Instant.ofEpochSecond(maxStop).atZone(ZoneId.systemDefault()).toLocalDate();
-            if (t.isAfter(to)) to = t;
-        }
-        LocalDate d = from;
-        while (!d.isAfter(to) && dates.size() < MAX_DATES) {
-            dates.add(d);
-            d = d.plusDays(1);
-        }
         selectedDate = dates.contains(today) ? today : (dates.isEmpty() ? today : dates.get(0));
     }
 
