@@ -60,6 +60,7 @@ public class ProgrammeActivity extends Activity {
     private final List<LocalDate> dates = new ArrayList<>();
     private LocalDate selectedDate;
     private String currentProgId = null; // id текущей программы (только для сегодня)
+    private int currentProgPos = -1;     // её позиция в списке (-1 если нет)
     private boolean retryPending = false;
 
     @Override
@@ -171,25 +172,31 @@ public class ProgrammeActivity extends Activity {
                 List<JSONObject> prog = new ArrayList<>();
                 for (int i = 0; i < items.length(); i++) prog.add(items.getJSONObject(i));
                 currentProgId = null;
+                currentProgPos = -1;
                 if (selectedDate.equals(LocalDate.now())) {
-                    // сегодняшняя текущая программа — самой верхней строкой
+                    // сегодняшняя текущая программа подсвечивается, а список
+                    // остаётся в хронологическом порядке: прокрутка сразу
+                    // идёт к ней (как в веб-интерфейсе), более ранние
+                    // передачи доступны прокруткой вверх.
                     long now = System.currentTimeMillis() / 1000;
                     for (int i = 0; i < prog.size(); i++) {
                         JSONObject p = prog.get(i);
                         if (p.optLong("start") <= now && now < p.optLong("stop")) {
                             currentProgId = p.optString("id");
-                            if (i > 0) {
-                                prog.remove(i);
-                                prog.add(0, p);
-                            }
+                            currentProgPos = i;
                             break;
                         }
                     }
                 }
+                final int scrollPos = currentProgPos;
                 main.post(() -> {
                     adapter.setItems(prog);
                     emptyText.setVisibility(prog.isEmpty() ? View.VISIBLE : View.GONE);
                     if (prog.isEmpty()) emptyText.setText("На эту дату нет данных");
+                    if (scrollPos >= 0) {
+                        // текущая программа — самой верхней видимой строкой
+                        list.post(() -> list.setSelectionFromTop(scrollPos, 0));
+                    }
                     setStatus("", false);
                 });
             } catch (Api.ApiException e) {
