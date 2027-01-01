@@ -194,8 +194,11 @@ public class ProgrammeActivity extends Activity {
                     emptyText.setVisibility(prog.isEmpty() ? View.VISIBLE : View.GONE);
                     if (prog.isEmpty()) emptyText.setText("На эту дату нет данных");
                     if (scrollPos >= 0) {
-                        // текущая программа — самой верхней видимой строкой
+                        // сегодняшний день: текущая программа — самой верхней видимой строкой
                         list.post(() -> list.setSelectionFromTop(scrollPos, 0));
+                    } else {
+                        // остальные дни: всегда с начала списка
+                        list.post(() -> list.setSelection(0));
                     }
                     setStatus("", false);
                 });
